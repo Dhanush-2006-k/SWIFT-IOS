@@ -1,0 +1,46 @@
+-> A protocol is like a blueprint that defines what properties and methods a type must provide.
+-> Think of a protocol as a set of rules.
+
+CODE:
+-----
+protocol Student {
+    func study()
+}
+struct EngineeringStudent: Student {
+    func study() {
+        print("Studying Computer Science")
+    }
+}
+let student = EngineeringStudent()
+student.study()   ---------->Studying Computer Science
+
+
+explanation:
+------------
+protocol Student defines a rule.
+EngineeringStudent: Student means the struct adopts the protocol.
+The struct implements the required method.
+
+Protocol with properties:
+-------------------------
+protocol Vehicle {
+    var speed: Int { get }
+    func start()
+}
+struct Car: Vehicle {
+    var speed: Int = 100
+    func start() {
+        print("Car started")
+    }
+}
+let myCar = Car()
+print(myCar.speed)---------->100
+myCar.start()-------------->Car started
+
+For example:
+------------
+struct ContentView: View {
+    var body: some View {
+        Text("Hello")
+    }
+}
